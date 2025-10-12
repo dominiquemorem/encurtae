@@ -1,0 +1,37 @@
+<%= form_with(model: link, class: "contents") do |form| %>
+  <% if link.errors.any? %>
+    <div id="error_explanation" class="bg-red-50 text-red-500 px-3 py-2 font-medium rounded-md mt-3">
+      <h2><%= pluralize(link.errors.count, "error") %> prohibited this link from being saved:</h2>
+
+      <ul class="list-disc ml-6">
+        <% link.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="my-5">
+    <%= form.label :original_url %>
+    <%= form.text_field :original_url, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": link.errors[:original_url].none?, "border-red-400 focus:outline-red-600": link.errors[:original_url].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :short_code %>
+    <%= form.text_field :short_code, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": link.errors[:short_code].none?, "border-red-400 focus:outline-red-600": link.errors[:short_code].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :clicks %>
+    <%= form.number_field :clicks, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": link.errors[:clicks].none?, "border-red-400 focus:outline-red-600": link.errors[:clicks].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :user_id %>
+    <%= form.text_field :user_id, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": link.errors[:user_id].none?, "border-red-400 focus:outline-red-600": link.errors[:user_id].any?}] %>
+  </div>
+
+  <div class="inline">
+    <%= form.submit class: "w-full sm:w-auto rounded-md px-3.5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white inline-block font-medium cursor-pointer" %>
+  </div>
+<% end %>
